@@ -55,4 +55,38 @@ These names were borrowed from mathematics, from the mathematical concepts of a 
      * The tail node gives a human-readable name of the head node.
 
 ## Example Diagram
-Coming soon... 
+The following diagram shows some examples of a few nodes and the links between them.
+* Nodes are labeled with their attached data.
+  * Nodes that have no attached data are labeled `<>`.
+* Link are labeled with their link types
+```mermaid
+graph TD
+    A((<>)) -- type --> B
+    A -- child --> K
+    A -- child --> M
+    B((<>)) -- name --> C
+    B -- name --> D
+    C((marriage)) -- language --> E
+    D((matrimonio)) -- language --> F
+    E((en))
+    F((es))
+    G((<>)) -- name --> H
+    G -- relationship --> A
+    H((David))
+    I((<>)) -- relationship --> A
+    I -- name --> J
+    J((Ava))
+    K -- relationship --> O
+    K((<>)) -- name --> L
+    L((Ethan))
+    M((<>)) -- name --> N
+    N((Eden))
+    O((<>)) -- type --> B
+    P((<>)) -- name --> Q
+    Q((Rita))
+    P -- relationship --> O
+```
+The diagram models a small family:
+* David and Ava are the parents.
+* David and Ava's children are Ethan and Eden.
+* Ethan's wife is Rita.
