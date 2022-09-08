@@ -75,7 +75,7 @@ graph TD
     H((David))
     I((<>)) -- relationship --> A
     I -- name --> J
-    J((Ava))
+    J((Hannah))
     K -- relationship --> O
     K((<>)) -- name --> L
     L((Ethan))
@@ -87,6 +87,6 @@ graph TD
     P -- relationship --> O
 ```
 The diagram models a small family:
-* David and Ava are the parents.
-* David and Ava's children are Ethan and Eden.
+* David and Hannah are the parents.
+* David and Hannah's children are Ethan and Eden.
 * Ethan's wife is Rita.
