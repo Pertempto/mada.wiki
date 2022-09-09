@@ -61,26 +61,53 @@ The following diagram shows some examples of a few nodes and the links between t
 * Link are labeled with their link types
 ```mermaid
 graph TD
-    A((<>)) -- name --> B
-    B((David))
-    A -- spouse --> C
-    C((<>)) -- name --> D
-    D((Hannah))
-    C -- spouse --> A
-    E((<>)) -- name --> F
-    F((Ethan))
-    A -- child --> E
-    C -- child --> E
-    G((<>)) -- name --> H
-    H((Eden))
-    A -- child --> G
-    C -- child --> G
-    I((<>)) -- name --> J
-    J((Rita))
-    E -- spouse --> I
-    I -- spouse --> E
+    david((<>)) -- name --> david_name
+    david -- gender --> gender_male
+    david_name((David))
+    david -- spouse --> hannah
+    
+    hannah((<>)) -- name --> hannah_name
+    hannah -- gender --> gender_female
+    hannah_name((Hannah))
+    hannah -- spouse --> david
+    
+    ethan((<>)) -- name --> ethan_name
+    ethan -- gender --> gender_male
+    ethan_name((Ethan))
+    david -- child --> ethan
+    hannah -- child --> ethan
+    
+    eden((<>)) -- name --> eden_name
+    eden -- gender --> gender_female
+    eden_name((Eden))
+    david -- child --> eden
+    hannah -- child --> eden
+
+    rita((<>)) -- name --> rita_name
+    rita -- gender --> gender_female
+    rita_name((Rita))
+    ethan -- spouse --> rita
+    rita -- spouse --> ethan
+
+    gender_male((<>)) -- name --> male_en
+    gender_male((<>)) -- name --> male_es
+    male_en((Male))
+    male_es((Hembro))
+
+
+    gender_female((<>)) -- name --> female_en
+    gender_female((<>)) -- name --> female_es
+    female_en((Female))
+    female_es((Hembra))
 ```
 The diagram models a small family:
 * David and Hannah are the parents.
 * David and Hannah's children are Ethan and Eden.
 * Ethan's wife is Rita.
+
+As you can see, a link graph can quickly become very complicated! This is why a computer is doing the processing!  
+In this example system, a query might be "get the wife of the person named David". This shouldn't be too complicated to turn into an DB query of something like (psuedo-code):
+```
+select the ID of the node that has the gender ((female gender node ID here)) and the "spouse" relationship to someone with the name "David".
+```
+Very simple relationships can combine to allow calculating more complicated relationships.
