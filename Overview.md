@@ -61,30 +61,24 @@ The following diagram shows some examples of a few nodes and the links between t
 * Link are labeled with their link types
 ```mermaid
 graph TD
-    A((<>)) -- type --> B
-    A -- child --> K
-    A -- child --> M
-    B((<>)) -- name --> C
-    B -- name --> D
-    C((marriage)) -- language --> E
-    D((matrimonio)) -- language --> F
-    E((en))
-    F((es))
+    A((<>)) -- name --> B
+    B((David))
+    A -- spouse --> C
+    C((<>)) -- name --> D
+    D((Hannah))
+    C -- spouse --> A
+    E((<>)) -- name --> F
+    F((Ethan))
+    A -- child --> E
+    C -- child --> E
     G((<>)) -- name --> H
-    G -- relationship --> A
-    H((David))
-    I((<>)) -- relationship --> A
-    I -- name --> J
-    J((Hannah))
-    K -- relationship --> O
-    K((<>)) -- name --> L
-    L((Ethan))
-    M((<>)) -- name --> N
-    N((Eden))
-    O((<>)) -- type --> B
-    P((<>)) -- name --> Q
-    Q((Rita))
-    P -- relationship --> O
+    H((Eden))
+    A -- child --> G
+    C -- child --> G
+    I((<>)) -- name --> J
+    J((Rita))
+    E -- spouse --> I
+    I -- spouse --> E
 ```
 The diagram models a small family:
 * David and Hannah are the parents.
